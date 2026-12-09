@@ -5,8 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>O projektu – Odvoz smeća</title>
   <link rel="stylesheet" href="app.css">
+  <script>
+    // 🎄 božićna tema (kao u aplikaciji) od 1.12. do 6.1.
+    (function () {
+      const d = new Date(), m = d.getMonth(), dan = d.getDate();
+      if (m === 11 || (m === 0 && dan <= 6)) document.documentElement.dataset.tema = 'bozic';
+    })();
+  </script>
   <style>
-    main h2 { margin-top: 26px; }
+    main h2 { margin-top: 0; }
+    .odjeljak { margin-top: 14px; }
+    .odjeljak p:last-child, .odjeljak ul:last-child { margin-bottom: 0; }
+    .podnozje { text-align: center; }
+    [data-tema="bozic"] main { padding-top: 34px; }   /* kuglice s lampica vise preko vrha */
+    [data-tema="bozic"] .potpis { text-align: center; }
     .podrska { display: grid; gap: 10px; margin: 16px 0; }
     .podrska a { display: block; text-align: center; text-decoration: none; padding: 14px; border-radius: 10px; font-weight: 700; font-size: 1.05rem; }
     .podrska .paypal { background: #0070ba; color: #fff; }
@@ -21,8 +33,13 @@
   </style>
 </head>
 <body>
-  <header class="glava"><h1>O projektu</h1></header>
+  <header class="glava">
+    <div class="lampice" aria-hidden="true"></div>
+    <div class="saonice" aria-hidden="true"><span class="sob">🦌</span><span class="sob">🦌</span><span class="sanke">🛷<i>🎅</i></span></div>
+    <div class="naslov" id="naslov" data-natpis="Sretni blagdani"><h1>O projektu</h1></div>
+  </header>
   <main>
+    <section class="kartica odjeljak">
     <h2>👋 Bok, ja sam Dino</h2>
     <p>Iza aplikacije <b>Odvoz smeća</b> nije nikakva firma, nego jedan Međimurec. Sve je počelo jednostavno: dosadilo mi je
       tražiti letak s rasporedom po ladicama i svaki tjedan se pitati „koja kanta ide sutra?”. Pa sam napravio aplikaciju
@@ -30,6 +47,8 @@
     <p>Danas je koriste kućanstva diljem Međimurja, a o njoj su pisale i
       <a href="https://www.mnovine.hr/naslovnica/dino-turk-napravio-aplikaciju-za-odvoz-smeca-u-medimurju-besplatna-je-i-bez-reklama/" target="_blank" rel="noopener">Međimurske novine</a>.</p>
 
+    </section>
+    <section class="kartica odjeljak">
     <h2>📱 Što aplikacija radi</h2>
     <ul class="popis-znacajki">
       <li><span>🗓️</span>Pokazuje kad dolazi koja kanta u tvom naselju ili ulici.</li>
@@ -39,21 +58,29 @@
       <li><span>📲</span>Ima widget za početni zaslon, pa ne moraš ni otvarati aplikaciju.</li>
     </ul>
 
+    </section>
+    <section class="kartica odjeljak">
     <h2>🗺️ Gdje radi</h2>
     <p>Cijelo Međimurje – sva naselja koja pokrivaju <b>GKP Čakom</b>, <b>PRE-KOM</b>, <b>Murs-ekom</b> i <b>Mull-Trans</b>,
       a uz to i nekoliko mjesta izvan Međimurja (Novi Vinodolski, Privlaka, Općina Rugvica).</p>
 
+    </section>
+    <section class="kartica odjeljak">
     <h2>🎯 Cilj</h2>
     <p>Međimurje je tek početak. Cilj je da aplikacija pokrije <b>cijelu Hrvatsku</b> – svako naselje, svaku ulicu –
       i da bude dostupna i na <b>iPhoneu (iOS)</b>, a ne samo na Androidu. Svaka podrška, preporuka i poslani raspored
       tvog mjesta približava nas tom cilju.</p>
 
+    </section>
+    <section class="kartica odjeljak">
     <h2>✍️ Kako nastaju rasporedi</h2>
     <p>Svaki kalendar sam prepisujem iz javno objavljenih rasporeda komunalnih poduzeća – naselje po naselje, ulicu po ulicu,
       navečer i vikendom. Uz to provjeravam blagdane i pomake, a greške u letcima javljam i ispravljam.
       Kad poduzeće objavi novi raspored, aplikacija ga dobije sama, bez ažuriranja.</p>
     <p>Aplikacija nije službena. Ako se raspored promijeni, uvijek vrijedi obavijest komunalnog poduzeća.</p>
 
+    </section>
+    <section class="kartica odjeljak">
     <h2>🤝 Kako možeš pomoći (besplatno)</h2>
     <ul class="popis-znacajki">
       <li><span>⭐</span><a href="https://play.google.com/store/apps/details?id=hr.dinowuk.odvozotpada" target="_blank" rel="noopener">Ocijeni aplikaciju na Google Playu</a> – puno pomaže da je i drugi pronađu.</li>
@@ -61,6 +88,8 @@
       <li><span>🗺️</span>Živiš negdje drugdje u Hrvatskoj? Pošalji raspored svog mjesta i dodajem ga.</li>
       <li><span>📷</span>Nema tvog mjesta ili je nešto krivo? Slikaj raspored ili javi grešku – iz aplikacije ili na mail ispod.</li>
     </ul>
+
+    </section>
 
     <div class="kavica">
       <h2>☕ Počasti me kavicom</h2>
@@ -76,16 +105,49 @@
     </div>
 
     <p class="potpis">Hvala što koristiš aplikaciju! – Dino</p>
+  </main>
+  <footer class="podnozje">
 
     <p>Kontakt, prijedlozi i greške u rasporedu: <a href="mailto:dino.aplikacije@gmail.com">dino.aplikacije@gmail.com</a></p>
     <p><a href="privatnost.html">Pravila privatnosti</a></p>
-  </main>
+    <svg class="sanjkasi" viewBox="0 0 260 100" aria-hidden="true" overflow="visible">
+      <path d="M0 26 Q60 24 120 60 T240 90 L260 92 L260 100 L0 100Z" fill="#fff"/>
+      <path d="M8 27 Q20 26 30 27" stroke="#dfe8f5" stroke-width="2" fill="none"/>
+      <g>
+        <animateMotion dur="5.5s" repeatCount="indefinite" rotate="auto" path="M4 25 Q60 23 120 59 T218 86"
+          keyPoints="0;0;0.55;1;1" keyTimes="0;0.15;0.6;0.85;1" calcMode="spline"
+          keySplines="0 0 1 1;0.5 0 1 1;0 0 0.4 1;0 0 1 1"/>
+        <animate attributeName="opacity" dur="5.5s" repeatCount="indefinite" values="0;1;1;1;0" keyTimes="0;0.12;0.6;0.85;1"/>
+        <!-- prašina snijega iza saonica -->
+        <g fill="#fff" opacity=".9"><circle cx="-18" cy="-2" r="2.2"/><circle cx="-23" cy="-5" r="1.6"/><circle cx="-21" cy="1" r="1.3"/></g>
+        <!-- saonice -->
+        <path d="M-15 0 L13 0 Q18 0 18 -5" stroke="#5d3a1a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <rect x="-14" y="-5" width="25" height="3.2" rx="1" fill="#a0522d"/>
+        <!-- dijete straga: plava jakna, crvena kapa -->
+        <ellipse cx="-7" cy="-11" rx="5" ry="6" fill="#1e88e5"/>
+        <circle cx="-7" cy="-20" r="4" fill="#ffd7b5"/>
+        <path d="M-11 -21 Q-7 -29 -3 -21Z" fill="#e53935"/><circle cx="-7" cy="-27" r="1.6" fill="#fff"/>
+        <rect x="-11" y="-17" width="8" height="2" rx="1" fill="#f2c14e"/>
+        <!-- dijete sprijeda: crvena jakna, zelena kapa, ruke gore od veselja -->
+        <ellipse cx="4" cy="-10" rx="4.5" ry="5.5" fill="#e53935"/>
+        <path d="M6 -13 L11 -21 M2 -13 L-1 -21" stroke="#e53935" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="4" cy="-18.5" r="3.8" fill="#ffd7b5"/>
+        <path d="M0.2 -19.5 Q4 -27 7.8 -19.5Z" fill="#2e7d32"/><circle cx="4" cy="-25.5" r="1.5" fill="#fff"/>
+        <path d="M2.6 -17.3 Q4 -16 5.4 -17.3" stroke="#6d4c41" stroke-width=".7" fill="none"/>
+      </g>
+    </svg>
+  </footer>
   <canvas id="snijeg" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
   <script>
     // ❄️ snijeg na stranici – samo od 1.12. do 6.1. (kao božićna tema u aplikaciji)
     (function () {
       const d = new Date(), m = d.getMonth(), dan = d.getDate();
       if (!(m === 11 || (m === 0 && dan <= 6))) return;
+      const g = d.getFullYear(), dana = n => Math.ceil((n - new Date(g, m, dan)) / 864e5);
+      document.getElementById('naslov').dataset.natpis =
+        m === 0 ? `Sretna ${g}.!` : dan === 24 ? 'Sretan Badnjak!' : dan >= 25 && dan <= 26 ? 'Sretan Božić!'
+        : dan > 26 ? (dan === 31 ? 'Sretno Silvestrovo!' : `Nova godina za ${dana(new Date(g + 1, 0, 1))} dana`)
+        : dan === 23 ? 'Sutra je Božić!' : `Božić za ${dana(new Date(g, 11, 25))} dana`;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const c = document.getElementById('snijeg'), x = c.getContext('2d');
       let w, h, p = [];
