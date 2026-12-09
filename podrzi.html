@@ -4,193 +4,81 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>O projektu – Odvoz smeća</title>
-  <meta name="description" content="Odvoz smeća – besplatna aplikacija bez reklama koja javlja kad ide koja kanta. Upoznaj projekt i podrži ga kavicom.">
+  <link rel="stylesheet" href="app.css">
   <style>
-    :root {
-      --poz: #f3f6f2; --kartica: #ffffff; --tekst: #1d2a22; --siva: #5d6b62; --rub: #e2e8e3;
-      --zelena: #2e7d4f; --zelena2: #43a565; --zuta: #f4b400; --plava: #1e88e5; --smeda: #8d5a3b;
-      --sjena: 0 6px 24px rgba(20, 50, 30, .08);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --poz: #0f1712; --kartica: #18241c; --tekst: #e8f0ea; --siva: #a3b3a8; --rub: #263529; --sjena: 0 6px 24px rgba(0,0,0,.35); }
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--poz); color: var(--tekst); line-height: 1.6; }
-    a { color: var(--zelena2); }
-    .omot { max-width: 680px; margin: 0 auto; padding: 0 16px 40px; }
-
-    /* ---------- HERO ---------- */
-    .hero { position: relative; overflow: hidden; color: #fff; text-align: center;
-      background: radial-gradient(circle at 20% 10%, #5cc57f 0, transparent 45%), linear-gradient(160deg, #1f6b40, #2e7d4f 50%, #14482b);
-      padding: 34px 20px 70px; }
-    .hero h1 { margin: 6px 0 4px; font-size: 2rem; letter-spacing: -.5px; }
-    .hero p { margin: 0 auto; max-width: 440px; opacity: .92; }
-    .znacke { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
-    .znacke span { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); padding: 4px 12px; border-radius: 999px; font-size: .88rem; backdrop-filter: blur(4px); }
-    .kante { display: flex; justify-content: center; gap: 10px; margin-bottom: 6px; }
-    .kanta { width: 34px; height: 42px; border-radius: 4px 4px 7px 7px; position: relative; animation: skok 2.6s ease-in-out infinite; box-shadow: inset -6px 0 0 rgba(0,0,0,.12); }
-    .kanta::before { content: ""; position: absolute; left: -4px; right: -4px; top: -7px; height: 8px; border-radius: 4px; background: inherit; filter: brightness(.85); }
-    .kanta:nth-child(1) { background: var(--plava); }
-    .kanta:nth-child(2) { background: var(--zuta); animation-delay: .2s; }
-    .kanta:nth-child(3) { background: #9e9e9e; animation-delay: .4s; }
-    .kanta:nth-child(4) { background: var(--smeda); animation-delay: .6s; }
-    .kanta:nth-child(5) { background: #43a047; animation-delay: .8s; }
-    @keyframes skok { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-8px) rotate(-4deg); } 90% { transform: translateY(0) rotate(2deg); } }
-    .val { position: absolute; left: 0; right: 0; bottom: -1px; height: 50px; width: 100%; }
-    .val path { fill: var(--poz); }
-
-    /* ---------- KARTICE ---------- */
-    .kartica { background: var(--kartica); border: 1px solid var(--rub); border-radius: 18px; padding: 20px; margin-top: 16px; box-shadow: var(--sjena); }
-    .kartica h2 { margin: 0 0 10px; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
-    .kartica h2 .ik { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--zelena2) 16%, transparent); font-size: 1.15rem; flex: none; }
-    .kartica p { margin: 8px 0; }
-    .prva { margin-top: -40px; position: relative; }
-    .autor { display: flex; gap: 14px; align-items: center; margin-bottom: 6px; }
-    .avatar { width: 56px; height: 56px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 1.7rem; background: linear-gradient(135deg, var(--zelena2), var(--zelena)); color: #fff; box-shadow: 0 4px 12px rgba(46,125,79,.35); }
-    .autor b { font-size: 1.15rem; display: block; }
-    .autor small { color: var(--siva); }
-    .novine { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--rub); text-decoration: none; color: var(--tekst); font-weight: 600; font-size: .93rem; }
-    .novine:hover { border-color: var(--zelena2); }
-
-    .mreza { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 6px; }
-    .mreza div { border: 1px solid var(--rub); border-radius: 14px; padding: 12px; font-size: .93rem; }
-    .mreza div span { font-size: 1.5rem; display: block; margin-bottom: 2px; }
-
-    .tvrtke { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-    .tvrtke span { padding: 4px 10px; border-radius: 8px; background: color-mix(in srgb, var(--zelena2) 13%, transparent); font-weight: 600; font-size: .9rem; }
-
-    /* ---------- CILJ ---------- */
-    .cilj { background: linear-gradient(135deg, #1e3a5f, #2b5a8a); color: #fff; border: none; }
-    .cilj h2 .ik { background: rgba(255,255,255,.18); }
-    .traka { margin: 14px 0 4px; }
-    .traka .natpis { display: flex; justify-content: space-between; font-size: .88rem; opacity: .9; }
-    .traka .put { height: 10px; border-radius: 99px; background: rgba(255,255,255,.18); overflow: hidden; }
-    .traka .put i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #7be0a0, #f4d35e); animation: puni 1.6s ease-out both; }
-    @keyframes puni { from { width: 0 !important; } }
-
-    .pomoc { list-style: none; padding: 0; margin: 0; }
-    .pomoc li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px dashed var(--rub); }
-    .pomoc li:first-child { border-top: none; }
-    .pomoc li > span { font-size: 1.3rem; }
-
-    /* ---------- KAVICA ---------- */
-    .kavica { position: relative; overflow: hidden; border: 2px solid var(--zuta);
-      background: linear-gradient(180deg, color-mix(in srgb, var(--zuta) 14%, var(--kartica)), var(--kartica) 60%); }
-    .salica { font-size: 3rem; text-align: center; line-height: 1; position: relative; }
-    .salica .para { position: absolute; left: 50%; top: -6px; width: 6px; height: 18px; border-radius: 6px; background: var(--siva); opacity: 0; animation: para 2.4s ease-in-out infinite; }
-    .salica .para:nth-child(2) { margin-left: -12px; animation-delay: .8s; }
-    .salica .para:nth-child(3) { margin-left: 10px; animation-delay: 1.6s; }
-    @keyframes para { 0% { transform: translateY(6px) scaleY(.6); opacity: 0; } 40% { opacity: .35; } 100% { transform: translateY(-16px) scaleY(1.2); opacity: 0; } }
-    .kavica h2 { justify-content: center; }
-    .gumbi { display: grid; gap: 10px; margin-top: 14px; }
-    .gumbi a { display: flex; justify-content: center; align-items: center; gap: 8px; text-decoration: none; padding: 15px; border-radius: 14px; font-weight: 700; font-size: 1.05rem; color: #fff; transition: transform .15s, box-shadow .15s; }
-    .gumbi a:hover, .gumbi a:active { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.18); }
-    .paypal { background: linear-gradient(135deg, #0070ba, #1546a0); }
-    .revolut { background: linear-gradient(135deg, #23272b, #000); }
-    .napomena { font-size: .88rem; color: var(--siva); text-align: center; margin-top: 10px; }
-
-    .potpis { text-align: center; margin: 28px 0 6px; font-size: 1.1rem; font-style: italic; }
-    .podnozje { text-align: center; font-size: .9rem; color: var(--siva); }
-    .podnozje a { color: var(--siva); }
-    .sluzbeno { font-size: .85rem; color: var(--siva); border-left: 3px solid var(--zuta); padding-left: 10px; }
-
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    main h2 { margin-top: 26px; }
+    .podrska { display: grid; gap: 10px; margin: 16px 0; }
+    .podrska a { display: block; text-align: center; text-decoration: none; padding: 14px; border-radius: 10px; font-weight: 700; font-size: 1.05rem; }
+    .podrska .paypal { background: #0070ba; color: #fff; }
+    .podrska .revolut { background: #191c1f; color: #fff; border: 1px solid #555; }
+    .popis-znacajki { padding-left: 0; list-style: none; }
+    .popis-znacajki li { margin: 8px 0; padding-left: 30px; position: relative; }
+    .popis-znacajki li span { position: absolute; left: 0; }
+    .kavica { background: var(--kartica); border: 1px solid var(--rub); border-radius: 12px; padding: 16px; margin-top: 26px; }
+    .kavica h2 { margin-top: 0; }
+    .potpis { margin-top: 26px; font-style: italic; }
+    @media (prefers-color-scheme: dark) { main a:not(.paypal):not(.revolut) { color: #8cc8ff; } }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="kante" aria-hidden="true"><i class="kanta"></i><i class="kanta"></i><i class="kanta"></i><i class="kanta"></i><i class="kanta"></i></div>
-    <h1>Odvoz smeća</h1>
-    <p>Aplikacija koja zna koja kanta ide sutra – da ti ne moraš.</p>
-    <div class="znacke"><span>🆓 Besplatna</span><span>🚫 Bez reklama</span><span>🔒 Bez prijave</span></div>
-    <svg class="val" viewBox="0 0 600 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C150 0 300 60 450 25 C520 10 570 20 600 28 L600 50 L0 50Z"/></svg>
-  </header>
+  <header class="glava"><h1>O projektu</h1></header>
+  <main>
+    <h2>👋 Bok, ja sam Dino</h2>
+    <p>Iza aplikacije <b>Odvoz smeća</b> nije nikakva firma, nego jedan Međimurec. Sve je počelo jednostavno: dosadilo mi je
+      tražiti letak s rasporedom po ladicama i svaki tjedan se pitati „koja kanta ide sutra?”. Pa sam napravio aplikaciju
+      koja to zna umjesto mene – i podijelio je sa svima.</p>
+    <p>Danas je koriste kućanstva diljem Međimurja, a o njoj su pisale i
+      <a href="https://www.mnovine.hr/naslovnica/dino-turk-napravio-aplikaciju-za-odvoz-smeca-u-medimurju-besplatna-je-i-bez-reklama/" target="_blank" rel="noopener">Međimurske novine</a>.</p>
 
-  <main class="omot">
-    <section class="kartica prva">
-      <div class="autor">
-        <div class="avatar">👋</div>
-        <div><b>Bok, ja sam Dino</b><small>Međimurec iza aplikacije</small></div>
-      </div>
-      <p>Iza aplikacije <b>Odvoz smeća</b> nije nikakva firma, nego jedan Međimurec. Sve je počelo jednostavno: dosadilo mi je
-        tražiti letak s rasporedom po ladicama i svaki tjedan se pitati „koja kanta ide sutra?”. Pa sam napravio aplikaciju
-        koja to zna umjesto mene – i podijelio je sa svima.</p>
-      <p>Danas je koriste kućanstva diljem Međimurja.</p>
-      <a class="novine" href="https://www.mnovine.hr/naslovnica/dino-turk-napravio-aplikaciju-za-odvoz-smeca-u-medimurju-besplatna-je-i-bez-reklama/" target="_blank" rel="noopener">📰 Pisale su i Međimurske novine →</a>
-    </section>
+    <h2>📱 Što aplikacija radi</h2>
+    <ul class="popis-znacajki">
+      <li><span>🗓️</span>Pokazuje kad dolazi koja kanta u tvom naselju ili ulici.</li>
+      <li><span>🔔</span>Podsjeti te večer prije (i ujutro, ako želiš) da izneseš kantu.</li>
+      <li><span>🛋️</span>Javi termine glomaznog otpada i mobilnog reciklažnog dvorišta.</li>
+      <li><span>🏡</span>Prati više mjesta odjednom – npr. svoju kuću, vikendicu ili roditelje.</li>
+      <li><span>📲</span>Ima widget za početni zaslon, pa ne moraš ni otvarati aplikaciju.</li>
+    </ul>
 
-    <section class="kartica">
-      <h2><span class="ik">📱</span>Što aplikacija radi</h2>
-      <div class="mreza">
-        <div><span>🗓️</span>Pokazuje kad dolazi koja kanta u tvom naselju ili ulici.</div>
-        <div><span>🔔</span>Podsjeti te večer prije (i ujutro, ako želiš).</div>
-        <div><span>🛋️</span>Javi termine glomaznog otpada i mobilnog reciklažnog dvorišta.</div>
-        <div><span>🏡</span>Prati više mjesta – kuću, vikendicu ili roditelje.</div>
-        <div><span>📲</span>Widget na početnom zaslonu – ne moraš ni otvarati aplikaciju.</div>
-        <div><span>🎄</span>A za blagdane – par skrivenih iznenađenja. 😉</div>
-      </div>
-    </section>
+    <h2>🗺️ Gdje radi</h2>
+    <p>Cijelo Međimurje – sva naselja koja pokrivaju <b>GKP Čakom</b>, <b>PRE-KOM</b>, <b>Murs-ekom</b> i <b>Mull-Trans</b>,
+      a uz to i nekoliko mjesta izvan Međimurja (Novi Vinodolski, Privlaka, Općina Rugvica).</p>
 
-    <section class="kartica">
-      <h2><span class="ik">🗺️</span>Gdje radi</h2>
-      <p>Cijelo Međimurje – sva naselja koja pokrivaju:</p>
-      <div class="tvrtke"><span>GKP Čakom</span><span>PRE-KOM</span><span>Murs-ekom</span><span>Mull-Trans</span></div>
-      <p>…a uz to i nekoliko mjesta izvan Međimurja: Novi Vinodolski, Privlaka i Općina Rugvica.</p>
-    </section>
+    <h2>🎯 Cilj</h2>
+    <p>Međimurje je tek početak. Cilj je da aplikacija pokrije <b>cijelu Hrvatsku</b> – svako naselje, svaku ulicu –
+      i da bude dostupna i na <b>iPhoneu (iOS)</b>, a ne samo na Androidu. Svaka podrška, preporuka i poslani raspored
+      tvog mjesta približava nas tom cilju.</p>
 
-    <section class="kartica cilj">
-      <h2><span class="ik">🎯</span>Cilj</h2>
-      <p>Međimurje je tek početak. Cilj je da aplikacija pokrije <b>cijelu Hrvatsku</b> – svako naselje, svaku ulicu –
-        i da bude dostupna i na <b>iPhoneu (iOS)</b>, a ne samo na Androidu.</p>
-      <div class="traka">
-        <div class="natpis"><span>🟢 Međimurje</span><span>🇭🇷 Cijela Hrvatska</span></div>
-        <div class="put"><i style="width:8%"></i></div>
-      </div>
-      <div class="traka">
-        <div class="natpis"><span>🤖 Android</span><span>🍏 iPhone</span></div>
-        <div class="put"><i style="width:12%"></i></div>
-      </div>
-      <p>Svaka podrška, preporuka i poslani raspored tvog mjesta približava nas tom cilju.</p>
-    </section>
+    <h2>✍️ Kako nastaju rasporedi</h2>
+    <p>Svaki kalendar sam prepisujem iz javno objavljenih rasporeda komunalnih poduzeća – naselje po naselje, ulicu po ulicu,
+      navečer i vikendom. Uz to provjeravam blagdane i pomake, a greške u letcima javljam i ispravljam.
+      Kad poduzeće objavi novi raspored, aplikacija ga dobije sama, bez ažuriranja.</p>
+    <p>Aplikacija nije službena. Ako se raspored promijeni, uvijek vrijedi obavijest komunalnog poduzeća.</p>
 
-    <section class="kartica">
-      <h2><span class="ik">✍️</span>Kako nastaju rasporedi</h2>
-      <p>Svaki kalendar sam prepisujem iz javno objavljenih rasporeda komunalnih poduzeća – naselje po naselje, ulicu po ulicu,
-        navečer i vikendom. Uz to provjeravam blagdane i pomake, a greške u letcima javljam i ispravljam.
-        Kad poduzeće objavi novi raspored, aplikacija ga dobije sama, bez ažuriranja.</p>
-      <p class="sluzbeno">Aplikacija nije službena. Ako se raspored promijeni, uvijek vrijedi obavijest komunalnog poduzeća.</p>
-    </section>
+    <h2>🤝 Kako možeš pomoći (besplatno)</h2>
+    <ul class="popis-znacajki">
+      <li><span>⭐</span><a href="https://play.google.com/store/apps/details?id=hr.dinowuk.odvozotpada" target="_blank" rel="noopener">Ocijeni aplikaciju na Google Playu</a> – puno pomaže da je i drugi pronađu.</li>
+      <li><span>📤</span>Preporuči je susjedima, obitelji i prijateljima – i onima izvan Međimurja.</li>
+      <li><span>🗺️</span>Živiš negdje drugdje u Hrvatskoj? Pošalji raspored svog mjesta i dodajem ga.</li>
+      <li><span>📷</span>Nema tvog mjesta ili je nešto krivo? Slikaj raspored ili javi grešku – iz aplikacije ili na mail ispod.</li>
+    </ul>
 
-    <section class="kartica">
-      <h2><span class="ik">🤝</span>Kako možeš pomoći (besplatno)</h2>
-      <ul class="pomoc">
-        <li><span>⭐</span><div><a href="https://play.google.com/store/apps/details?id=hr.dinowuk.odvozotpada" target="_blank" rel="noopener">Ocijeni aplikaciju na Google Playu</a> – puno pomaže da je i drugi pronađu.</div></li>
-        <li><span>📤</span><div>Preporuči je susjedima, obitelji i prijateljima – i onima izvan Međimurja.</div></li>
-        <li><span>🗺️</span><div>Živiš negdje drugdje u Hrvatskoj? Pošalji raspored svog mjesta i dodajem ga.</div></li>
-        <li><span>📷</span><div>Nema tvog mjesta ili je nešto krivo? Slikaj raspored ili javi grešku – iz aplikacije ili na mail ispod.</div></li>
-      </ul>
-    </section>
-
-    <section class="kartica kavica" id="kavica">
-      <div class="salica" aria-hidden="true"><i class="para"></i><i class="para"></i><i class="para"></i>☕</div>
-      <h2>Počasti me kavicom</h2>
+    <div class="kavica">
+      <h2>☕ Počasti me kavicom</h2>
       <p>Aplikacija je <b>besplatna i takva ostaje</b> – bez reklama, bez prijave i bez skupljanja podataka.
         Ako ti je barem jednom spasila kantu od zaboravljanja, počasti me kavicom. Svaka kavica znači sate prepisivanja
-        kalendara i nove mogućnosti u aplikaciji.</p>
+        kalendara i nove mogućnosti u aplikaciji. Iznos je po želji – i mala kavica puno znači. Hvala! ❤️</p>
       <p>Kavice idu ravno u cilj: <b>verziju za iPhone</b> (Apple naplaćuje godišnju članarinu za objavu aplikacija)
         i <b>nova mjesta diljem Hrvatske</b>. Kad se skupi dovoljno, na redu je iOS. 🍏</p>
-      <div class="gumbi">
+      <div class="podrska">
         <a class="paypal" href="https://paypal.me/dinoturk" target="_blank" rel="noopener">☕ Kavica preko PayPala</a>
         <a class="revolut" href="https://revolut.me/cacasevraca" target="_blank" rel="noopener">☕ Kavica preko Revoluta</a>
       </div>
-      <p class="napomena">Iznos je po želji – i mala kavica puno znači. Hvala! ❤️</p>
-    </section>
+    </div>
 
     <p class="potpis">Hvala što koristiš aplikaciju! – Dino</p>
-    <div class="podnozje">
-      <p>Kontakt, prijedlozi i greške u rasporedu:<br><a href="mailto:dino.aplikacije@gmail.com">dino.aplikacije@gmail.com</a></p>
-      <p><a href="privatnost.html">Pravila privatnosti</a></p>
-    </div>
+
+    <p>Kontakt, prijedlozi i greške u rasporedu: <a href="mailto:dino.aplikacije@gmail.com">dino.aplikacije@gmail.com</a></p>
+    <p><a href="privatnost.html">Pravila privatnosti</a></p>
   </main>
 </body>
 </html>
