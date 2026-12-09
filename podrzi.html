@@ -6,29 +6,76 @@
   <title>O projektu – Odvoz smeća</title>
   <link rel="stylesheet" href="app.css">
   <style>
+    main h2 { margin-top: 26px; }
     .podrska { display: grid; gap: 10px; margin: 16px 0; }
-    .podrska a { display: block; text-align: center; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: 600; }
+    .podrska a { display: block; text-align: center; text-decoration: none; padding: 14px; border-radius: 10px; font-weight: 700; font-size: 1.05rem; }
     .podrska .paypal { background: #0070ba; color: #fff; }
     .podrska .revolut { background: #191c1f; color: #fff; border: 1px solid #555; }
+    .popis-znacajki { padding-left: 0; list-style: none; }
+    .popis-znacajki li { margin: 8px 0; padding-left: 30px; position: relative; }
+    .popis-znacajki li span { position: absolute; left: 0; }
+    .kavica { background: var(--kartica); border: 1px solid var(--rub); border-radius: 12px; padding: 16px; margin-top: 26px; }
+    .kavica h2 { margin-top: 0; }
+    .potpis { margin-top: 26px; font-style: italic; }
     @media (prefers-color-scheme: dark) { main a:not(.paypal):not(.revolut) { color: #8cc8ff; } }
   </style>
 </head>
 <body>
   <header class="glava"><h1>O projektu</h1></header>
   <main>
-    <h2>Odvoz smeća</h2>
-    <p>Aplikaciju u slobodno vrijeme radim ja, Dino iz Međimurja, da svatko na jednom mjestu vidi kad se odvozi otpad
-      u njegovom naselju i dobije podsjetnik dan prije.</p>
-    <p>Aplikacija je <b>besplatna i ostaje besplatna</b> — bez reklama, bez prijave i bez prikupljanja podataka.
-      Rasporede svake godine ručno prepisujem iz kalendara komunalnih poduzeća.</p>
+    <h2>👋 Bok, ja sam Dino</h2>
+    <p>Iza aplikacije <b>Odvoz smeća</b> nije nikakva firma, nego jedan Međimurec. Sve je počelo jednostavno: dosadilo mi je
+      tražiti letak s rasporedom po ladicama i svaki tjedan se pitati „koja kanta ide sutra?”. Pa sam napravio aplikaciju
+      koja to zna umjesto mene – i podijelio je sa svima.</p>
+    <p>Danas je koriste kućanstva diljem Međimurja, a o njoj su pisale i
+      <a href="https://www.mnovine.hr/naslovnica/dino-turk-napravio-aplikaciju-za-odvoz-smeca-u-medimurju-besplatna-je-i-bez-reklama/" target="_blank" rel="noopener">Međimurske novine</a>.</p>
 
-    <h2>Podrži rad</h2>
-    <p>Ako ti aplikacija koristi i želiš podržati daljnji rad, možeš poslati dobrovoljni prilog u iznosu po želji.
-      Hvala!</p>
-    <div class="podrska">
-      <a class="paypal" href="https://paypal.me/dinoturk" target="_blank" rel="noopener">PayPal</a>
-      <a class="revolut" href="https://revolut.me/cacasevraca" target="_blank" rel="noopener">Revolut</a>
+    <h2>📱 Što aplikacija radi</h2>
+    <ul class="popis-znacajki">
+      <li><span>🗓️</span>Pokazuje kad dolazi koja kanta u tvom naselju ili ulici.</li>
+      <li><span>🔔</span>Podsjeti te večer prije (i ujutro, ako želiš) da izneseš kantu.</li>
+      <li><span>🛋️</span>Javi termine glomaznog otpada i mobilnog reciklažnog dvorišta.</li>
+      <li><span>🏡</span>Prati više mjesta odjednom – npr. svoju kuću, vikendicu ili roditelje.</li>
+      <li><span>📲</span>Ima widget za početni zaslon, pa ne moraš ni otvarati aplikaciju.</li>
+    </ul>
+
+    <h2>🗺️ Gdje radi</h2>
+    <p>Cijelo Međimurje – sva naselja koja pokrivaju <b>GKP Čakom</b>, <b>PRE-KOM</b>, <b>Murs-ekom</b> i <b>Mull-Trans</b>,
+      a uz to i nekoliko mjesta izvan Međimurja (Novi Vinodolski, Privlaka, Općina Rugvica).</p>
+
+    <h2>🎯 Cilj</h2>
+    <p>Međimurje je tek početak. Cilj je da aplikacija pokrije <b>cijelu Hrvatsku</b> – svako naselje, svaku ulicu –
+      i da bude dostupna i na <b>iPhoneu (iOS)</b>, a ne samo na Androidu. Svaka podrška, preporuka i poslani raspored
+      tvog mjesta približava nas tom cilju.</p>
+
+    <h2>✍️ Kako nastaju rasporedi</h2>
+    <p>Svaki kalendar sam prepisujem iz javno objavljenih rasporeda komunalnih poduzeća – naselje po naselje, ulicu po ulicu,
+      navečer i vikendom. Uz to provjeravam blagdane i pomake, a greške u letcima javljam i ispravljam.
+      Kad poduzeće objavi novi raspored, aplikacija ga dobije sama, bez ažuriranja.</p>
+    <p>Aplikacija nije službena. Ako se raspored promijeni, uvijek vrijedi obavijest komunalnog poduzeća.</p>
+
+    <h2>🤝 Kako možeš pomoći (besplatno)</h2>
+    <ul class="popis-znacajki">
+      <li><span>⭐</span><a href="https://play.google.com/store/apps/details?id=hr.dinowuk.odvozotpada" target="_blank" rel="noopener">Ocijeni aplikaciju na Google Playu</a> – puno pomaže da je i drugi pronađu.</li>
+      <li><span>📤</span>Preporuči je susjedima, obitelji i prijateljima – i onima izvan Međimurja.</li>
+      <li><span>🗺️</span>Živiš negdje drugdje u Hrvatskoj? Pošalji raspored svog mjesta i dodajem ga.</li>
+      <li><span>📷</span>Nema tvog mjesta ili je nešto krivo? Slikaj raspored ili javi grešku – iz aplikacije ili na mail ispod.</li>
+    </ul>
+
+    <div class="kavica">
+      <h2>☕ Počasti me kavicom</h2>
+      <p>Aplikacija je <b>besplatna i takva ostaje</b> – bez reklama, bez prijave i bez skupljanja podataka.
+        Ako ti je barem jednom spasila kantu od zaboravljanja, počasti me kavicom. Svaka kavica znači sate prepisivanja
+        kalendara i nove mogućnosti u aplikaciji. Iznos je po želji – i mala kavica puno znači. Hvala! ❤️</p>
+      <p>Kavice idu ravno u cilj: <b>verziju za iPhone</b> (Apple naplaćuje godišnju članarinu za objavu aplikacija)
+        i <b>nova mjesta diljem Hrvatske</b>. Kad se skupi dovoljno, na redu je iOS. 🍏</p>
+      <div class="podrska">
+        <a class="paypal" href="https://paypal.me/dinoturk" target="_blank" rel="noopener">☕ Kavica preko PayPala</a>
+        <a class="revolut" href="https://revolut.me/cacasevraca" target="_blank" rel="noopener">☕ Kavica preko Revoluta</a>
+      </div>
     </div>
+
+    <p class="potpis">Hvala što koristiš aplikaciju! – Dino</p>
 
     <p>Kontakt, prijedlozi i greške u rasporedu: <a href="mailto:dino.aplikacije@gmail.com">dino.aplikacije@gmail.com</a></p>
     <p><a href="privatnost.html">Pravila privatnosti</a></p>
