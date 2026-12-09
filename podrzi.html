@@ -80,5 +80,32 @@
     <p>Kontakt, prijedlozi i greške u rasporedu: <a href="mailto:dino.aplikacije@gmail.com">dino.aplikacije@gmail.com</a></p>
     <p><a href="privatnost.html">Pravila privatnosti</a></p>
   </main>
+  <canvas id="snijeg" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
+  <script>
+    // ❄️ snijeg na stranici – samo od 1.12. do 6.1. (kao božićna tema u aplikaciji)
+    (function () {
+      const d = new Date(), m = d.getMonth(), dan = d.getDate();
+      if (!(m === 11 || (m === 0 && dan <= 6))) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const c = document.getElementById('snijeg'), x = c.getContext('2d');
+      let w, h, p = [];
+      function vel() { w = c.width = innerWidth * devicePixelRatio; h = c.height = innerHeight * devicePixelRatio; }
+      vel(); addEventListener('resize', vel);
+      const tamno = matchMedia('(prefers-color-scheme: dark)').matches;
+      for (let i = 0; i < 70; i++) p.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6, v: .3 + Math.random() * .8, f: Math.random() * 6.28 });
+      (function crtaj() {
+        x.clearRect(0, 0, w, h);
+        const s = devicePixelRatio;
+        for (const q of p) {
+          q.y += q.v * s / h * 1.4; q.f += .015; q.x += Math.sin(q.f) * .0006;
+          if (q.y > 1.02) { q.y = -.02; q.x = Math.random(); }
+          x.beginPath(); x.arc(q.x * w, q.y * h, q.r * s, 0, 6.28);
+          x.fillStyle = tamno ? 'rgba(255,255,255,.85)' : 'rgba(150,185,220,.75)';
+          x.fill();
+        }
+        requestAnimationFrame(crtaj);
+      })();
+    })();
+  </script>
 </body>
 </html>
