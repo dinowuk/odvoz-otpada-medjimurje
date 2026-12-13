@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upute – Odvoz smeća</title>
+  <link rel="stylesheet" href="app.css">
+  <style>
+    main { max-width: 640px; }
+    .korak { background: var(--kartica); border: 1px solid var(--rub); border-radius: 14px; padding: 14px 16px; margin: 16px 0; }
+    .korak h2 { margin: 0 0 6px; font-size: 1.15rem; }
+    .korak p { margin: 6px 0; }
+    .korak img { display: block; width: 100%; max-width: 300px; margin: 12px auto 4px; border-radius: 14px;
+      border: 1px solid var(--rub); box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+    .sadrzaj { line-height: 1.9; padding-left: 20px; }
+    .savjet { font-size: .92rem; color: var(--sivo); }
+  </style>
+</head>
+<body>
+  <header class="glava"><h1>Upute za aplikaciju</h1></header>
+  <main>
+    <p>Kratke upute za aplikaciju <b>Odvoz smeća</b>. Crvenim okvirom označeno je gdje treba pritisnuti.</p>
+    <ol class="sadrzaj">
+      <li><a href="#prvi-put">Prvo pokretanje – odabir naselja</a></li>
+      <li><a href="#grad">Grad s više zona (odabir ulice)</a></li>
+      <li><a href="#raspored">Kako čitati raspored</a></li>
+      <li><a href="#promjena">Promjena naselja</a></li>
+      <li><a href="#vise-mjesta">Dodavanje još jednog mjesta</a></li>
+      <li><a href="#brisanje">Brisanje ili preimenovanje mjesta</a></li>
+      <li><a href="#podsjetnik">Podsjetnik (obavijest)</a></li>
+      <li><a href="#widget">Widget na početnom zaslonu</a></li>
+      <li><a href="#greska">Prijavi grešku ili pošalji raspored</a></li>
+    </ol>
+
+    <section class="korak" id="prvi-put">
+      <h2>1. Prvo pokretanje – odabir naselja</h2>
+      <p>U polje za pretragu upiši prvih par slova svog naselja (npr. „Križ” za Križovec) i dodirni ga na popisu.</p>
+      <img src="upute/1-odabir.jpg" alt="Odabir naselja" loading="lazy">
+    </section>
+
+    <section class="korak" id="grad">
+      <h2>2. Grad s više zona (Čakovec, Prelog, Velika Gorica…)</h2>
+      <p>U većim mjestima dan odvoza ovisi o ulici. Upiši ime grada i dodirni ga…</p>
+      <img src="upute/2-trazi.jpg" alt="Odabir grada" loading="lazy">
+      <p>…pa upiši svoju ulicu i odaberi je s popisa. Aplikacija sama zna u kojoj si zoni.</p>
+      <img src="upute/3-ulica.jpg" alt="Odabir ulice" loading="lazy">
+      <p class="savjet">Ulicu možeš upisati i odmah na prvom zaslonu, bez imena grada.</p>
+    </section>
+
+    <section class="korak" id="raspored">
+      <h2>3. Kako čitati raspored</h2>
+      <p>Svaka kanta pokazuje za koliko dana dolazi odvoz (npr. <b>3 d</b> = za 3 dana) i točan datum ispod.
+        Niže je popis „Sljedeći odvozi”.</p>
+      <img src="upute/4-raspored.jpg" alt="Raspored s kantama" loading="lazy">
+    </section>
+
+    <section class="korak" id="promjena">
+      <h2>4. Promjena naselja</h2>
+      <p>Odabrao si krivo naselje ili si se preselio? Dodirni ime naselja gore (📍 … ▾) i izaberi drugo.</p>
+      <img src="upute/5-promijeni.jpg" alt="Promjena naselja" loading="lazy">
+    </section>
+
+    <section class="korak" id="vise-mjesta">
+      <h2>5. Dodavanje još jednog mjesta</h2>
+      <p>Pratiš odvoz i za vikendicu, roditelje ili posao? Dodirni <b>＋ Mjesto</b> i odaberi drugo naselje.
+        Između mjesta prelaziš dodirom na njihovo ime, a podsjetnik stiže za sva.</p>
+      <img src="upute/6-novo-mjesto.jpg" alt="Dodavanje mjesta" loading="lazy">
+    </section>
+
+    <section class="korak" id="brisanje">
+      <h2>6. Brisanje ili preimenovanje mjesta</h2>
+      <p>Otvori <b>Opcije</b> (zupčanik ⚙️ gore desno).</p>
+      <img src="upute/7-opcije-gumb.jpg" alt="Gumb Opcije" loading="lazy">
+      <p>Pod <b>Moja mjesta</b>: dodirni ✕ za brisanje mjesta (pa potvrdi s <b>Da</b>), upiši naziv (npr. „Mama”)
+        ili isključi 🔔 ako za to mjesto ne želiš podsjetnik.</p>
+      <img src="upute/8-moja-mjesta.jpg" alt="Moja mjesta" loading="lazy">
+      <p class="savjet">✕ se pojavljuje kad imaš barem dva mjesta. Ako imaš samo jedno, promijeni ga kao u koraku 4.
+        Brisanje radi od verzije 1.3.3 – ako ne reagira, ažuriraj aplikaciju na Google Playu.</p>
+    </section>
+
+    <section class="korak" id="podsjetnik">
+      <h2>7. Podsjetnik (obavijest)</h2>
+      <p>U <b>Opcijama</b> uključi <b>Podsjetnik dan prije</b> i odaberi u koliko sati želiš obavijest.
+        Po želji uključi i <b>Podsjetnik ujutro</b> na dan odvoza. Telefon će tražiti dopuštenje za obavijesti – dopusti ga.</p>
+      <img src="upute/9-podsjetnici.jpg" alt="Podsjetnici" loading="lazy">
+      <p class="savjet">Ne stiže obavijest? Neki telefoni (Honor, Huawei, Xiaomi, Samsung) uspavljuju aplikacije.
+        U Opcijama pogledaj <b>Provjera telefona</b> – tamo piše što treba uključiti i vodi te ravno u postavke.
+        Gumbom <b>Pošalji probnu obavijest</b> možeš odmah provjeriti radi li.</p>
+    </section>
+
+    <section class="korak" id="widget">
+      <h2>8. Widget na početnom zaslonu</h2>
+      <p>Da vidiš raspored bez otvaranja aplikacije: u <b>Opcijama</b> dodirni <b>📲 Dodaj widget na početni zaslon</b>,
+        ili dugo pritisni prazno mjesto na početnom zaslonu → <b>Widgeti</b> → <b>Odvoz smeća</b>.</p>
+      <img src="upute/10-widget.jpg" alt="Dodaj widget" loading="lazy">
+    </section>
+
+    <section class="korak" id="greska">
+      <h2>9. Prijavi grešku ili pošalji raspored</h2>
+      <p>Ako datum ne štima ili tvog mjesta nema, u <b>Opcijama</b> je gumb <b>Prijavi grešku u rasporedu</b>.
+        Za novo mjesto na prvom zaslonu je gumb <b>📷 Pošalji raspored svog mjesta</b> – dovoljna je slika letka.</p>
+      <img src="upute/11-greska.jpg" alt="Javi grešku" loading="lazy">
+    </section>
+
+    <p>Još nešto nije jasno? Piši na <a href="mailto:dino.aplikacije@gmail.com">dino.aplikacije@gmail.com</a>.</p>
+    <p><a href="https://play.google.com/store/apps/details?id=hr.dinowuk.odvozotpada">Odvoz smeća na Google Playu</a> ·
+      <a href="izvori.html">Službeni izvori</a> · <a href="podrzi.html">O projektu</a></p>
+  </main>
+</body>
+</html>
